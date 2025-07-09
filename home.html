@@ -95,7 +95,7 @@
 
     <div class="top-right">
       <b>Prince George's County Public Schools</b><br>
-      <small>Good morning, Bah Aidara, 7/9/2025</small><br>
+      <small id="greeting">Good morning, Bah Aidara</small><br>
       <button onclick="logout()">Logout</button>
     </div>
   </div>
@@ -125,6 +125,28 @@
     function logout() {
       window.location.href = "index.html";
     }
+
+    function updateDateTime() {
+      const now = new Date();
+      const hours = now.getHours();
+      const timeString = now.toLocaleTimeString();
+      const dateString = now.toLocaleDateString();
+      
+      let greeting;
+      if (hours < 12) {
+        greeting = "Good morning";
+      } else if (hours < 18) {
+        greeting = "Good afternoon";
+      } else {
+        greeting = "Good evening";
+      }
+      
+      document.getElementById("greeting").textContent = `${greeting}, Bah Aidara - ${dateString} ${timeString}`;
+    }
+
+    // Update immediately and then every second
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
   </script>
 
 </body>
