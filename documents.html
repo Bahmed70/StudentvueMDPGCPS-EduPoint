@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Documents - StudentVUE</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 25px;
+      background-color: #fff;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .top-right {
+      text-align: right;
+    }
+
+    .top-right small {
+      color: gray;
+    }
+
+    button {
+      padding: 8px 16px;
+      background-color: #4a4a4a;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-left: 10px;
+    }
+
+    button:hover {
+      background-color: #333;
+      box-shadow: 0 0 10px rgba(0, 123, 255, 0.6);
+      border: 2px solid #007bff;
+    }
+
+    .pgcps-logo {
+      height: 40px;
+    }
+
+    .container {
+      margin: 20px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .header {
+      background-color: #4a4a4a;
+      color: white;
+      padding: 20px;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    .back-button {
+      background-color: #6c757d;
+    }
+
+    .back-button:hover {
+      background-color: #5a6268;
+    }
+
+    .documents-header {
+      background-color: #f8f9fa;
+      padding: 15px;
+      border-left: 4px solid #007bff;
+      margin-bottom: 20px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .document-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .document-item {
+      background-color: #ffffff;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .document-item:hover {
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      transform: translateY(-2px);
+    }
+
+    .document-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 10px;
+    }
+
+    .document-title {
+      font-weight: bold;
+      font-size: 18px;
+      color: #343a40;
+      margin-bottom: 8px;
+    }
+
+    .document-info {
+      color: #6c757d;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .document-description {
+      color: #495057;
+      font-size: 14px;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+
+    .document-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .download-button {
+      background-color: #28a745;
+      padding: 8px 16px;
+      font-size: 14px;
+      text-decoration: none;
+      color: white;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .download-button:hover {
+      background-color: #218838;
+      box-shadow: 0 0 10px rgba(40, 167, 69, 0.6);
+    }
+
+    .view-button {
+      background-color: #007bff;
+      padding: 8px 16px;
+      font-size: 14px;
+      text-decoration: none;
+      color: white;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .view-button:hover {
+      background-color: #0056b3;
+      box-shadow: 0 0 10px rgba(0, 123, 255, 0.6);
+    }
+
+    .pdf-preview {
+      background-color: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      border: 2px dashed #dee2e6;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .no-documents {
+      text-align: center;
+      padding: 50px;
+      color: #6c757d;
+    }
+
+    .no-documents img {
+      width: 64px;
+      margin-bottom: 20px;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <img src="https://www.pgcps.org/globalassets/offices/newsroom/images/pgcps-logo-in-color-as-png.png" alt="PGCPS" class="pgcps-logo">
+
+    <div class="top-right">
+      <b>Prince George's County Public Schools</b><br>
+      <small>Documents</small><br>
+      <button class="back-button" onclick="window.location.href='home.html'">Back to Home</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <h1>Student Documents</h1>
+      <p>Academic Records and Important Files</p>
+    </div>
+
+    <div class="content">
+      <div class="documents-header">
+        📄 Available Documents
+      </div>
+
+      <div class="document-list">
+        <div class="document-item">
+          <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" alt="PDF" class="document-icon">
+          <div class="document-title">Academic Transcript</div>
+          <div class="document-info">PDF Document • Uploaded: Academic Records</div>
+          <div class="document-description">
+            Official academic transcript containing course history, grades, and credit information for Bah A. Aidara. 
+            This document includes all completed coursework from grades 9-12 at Charles Herbert Flowers High School.
+          </div>
+          <div class="document-actions">
+            <a href="attached_assets/7BDAFB8D-6BEF-40BA-A0DB-A77B2DC6F5DC.pdf_1752073941214.pdf" class="download-button" download>Download PDF</a>
+            <a href="attached_assets/7BDAFB8D-6BEF-40BA-A0DB-A77B2DC6F5DC.pdf_1752073941214.pdf" class="view-button" target="_blank">View Document</a>
+          </div>
+          <div class="pdf-preview">
+            <p><strong>Document Preview</strong></p>
+            <p>🎓 Official Academic Transcript</p>
+            <p>Student: Bah A. Aidara (ID: 100348080)</p>
+            <p>School: Charles Herbert Flowers High School</p>
+            <p><em>Click "View Document" to open the full PDF file</em></p>
+          </div>
+        </div>
+
+        <div class="document-item">
+          <img src="https://cdn-icons-png.flaticon.com/512/281/281760.png" alt="Info" class="document-icon">
+          <div class="document-title">Document Information</div>
+          <div class="document-info">System Information</div>
+          <div class="document-description">
+            All student documents are securely stored and accessible through this portal. 
+            For additional documents or assistance, please contact the main office at 301-636-8000.
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 30px; padding: 20px; background-color: #e3f2fd; border-radius: 8px;">
+        <p><strong>Document Access:</strong> Available 24/7 through StudentVUE Portal</p>
+        <p><em>For technical support with document access, please contact the IT Help Desk.</em></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function logout() {
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>
