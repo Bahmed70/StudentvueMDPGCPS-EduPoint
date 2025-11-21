@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Grade Book - StudentVUE</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 25px;
+      background-color: #fff;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .top-right {
+      text-align: right;
+    }
+
+    .top-right small {
+      color: gray;
+    }
+
+    button {
+      padding: 8px 16px;
+      background-color: #4a4a4a;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-left: 10px;
+    }
+
+    button:hover {
+      background-color: #333;
+      box-shadow: 0 0 10px rgba(0, 123, 255, 0.6);
+      border: 2px solid #007bff;
+    }
+
+    .pgcps-logo {
+      height: 40px;
+    }
+
+    .container {
+      margin: 20px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .header {
+      background-color: #4a4a4a;
+      color: white;
+      padding: 20px;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    .course-card {
+      background-color: #f8f9fa;
+      border-left: 4px solid #007bff;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 4px;
+    }
+
+    .course-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .course-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .course-grade {
+      font-size: 24px;
+      font-weight: bold;
+      padding: 8px 16px;
+      border-radius: 4px;
+    }
+
+    .grade-a {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .grade-b {
+      background-color: #17a2b8;
+      color: white;
+    }
+
+    .grade-c {
+      background-color: #ffc107;
+      color: white;
+    }
+
+    .grade-d {
+      background-color: #fd7e14;
+      color: white;
+    }
+
+    .course-details {
+      color: #6c757d;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .assignments-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    .assignments-table th {
+      background-color: #e9ecef;
+      padding: 10px;
+      text-align: left;
+      font-weight: bold;
+      border-bottom: 2px solid #dee2e6;
+    }
+
+    .assignments-table td {
+      padding: 10px;
+      border-bottom: 1px solid #dee2e6;
+    }
+
+    .assignments-table tr:hover {
+      background-color: #f8f9fa;
+    }
+
+    .gpa-summary {
+      background-color: #e7f3ff;
+      border-left: 4px solid #0056b3;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 4px;
+    }
+
+    .gpa-summary h3 {
+      margin-top: 0;
+      color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <img src="https://www.pgcps.org/globalassets/offices/newsroom/images/pgcps-logo-in-color-as-png.png" alt="PGCPS" class="pgcps-logo">
+
+    <div class="top-right">
+      <b>Prince George's County Public Schools</b><br>
+      <small>Grade Book</small><br>
+      <button class="back-button" onclick="window.location.href='home.html'">Back to Home</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <h1>Current Grade Book - Bah Aidara</h1>
+      <p>Grade 11 | Marking Period 2 | 2024-2025 School Year</p>
+    </div>
+
+    <div class="content">
+      <div class="gpa-summary">
+        <h3>Current GPA Summary</h3>
+        <p><strong>Current GPA:</strong> 3.45 | <strong>Cumulative GPA:</strong> 3.52</p>
+      </div>
+
+      <!-- Course 1: AP Computer Science A -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-title">AP Computer Science A</div>
+            <div class="course-details">Teacher: Ms. Johnson | Period 2 | Room 314</div>
+          </div>
+          <div class="course-grade grade-a">95%</div>
+        </div>
+        <table class="assignments-table">
+          <thead>
+            <tr>
+              <th>Assignment</th>
+              <th>Category</th>
+              <th>Date Due</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Recursion Quiz</td>
+              <td>Assessments</td>
+              <td>12/10/2024</td>
+              <td>48/50 (96%)</td>
+            </tr>
+            <tr>
+              <td>Sorting Algorithms Project</td>
+              <td>Projects</td>
+              <td>12/05/2024</td>
+              <td>95/100 (95%)</td>
+            </tr>
+            <tr>
+              <td>Arrays Practice</td>
+              <td>Homework</td>
+              <td>12/01/2024</td>
+              <td>20/20 (100%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Course 2: English 11 -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-title">English 11</div>
+            <div class="course-details">Teacher: Mr. Davis | Period 3 | Room 205</div>
+          </div>
+          <div class="course-grade grade-b">87%</div>
+        </div>
+        <table class="assignments-table">
+          <thead>
+            <tr>
+              <th>Assignment</th>
+              <th>Category</th>
+              <th>Date Due</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Great Gatsby Essay</td>
+              <td>Essays</td>
+              <td>12/12/2024</td>
+              <td>85/100 (85%)</td>
+            </tr>
+            <tr>
+              <td>Vocabulary Quiz 8</td>
+              <td>Quizzes</td>
+              <td>12/08/2024</td>
+              <td>45/50 (90%)</td>
+            </tr>
+            <tr>
+              <td>Reading Log Week 12</td>
+              <td>Classwork</td>
+              <td>12/03/2024</td>
+              <td>10/10 (100%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Course 3: US History -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-title">US History</div>
+            <div class="course-details">Teacher: Mrs. Thompson | Period 4 | Room 118</div>
+          </div>
+          <div class="course-grade grade-a">92%</div>
+        </div>
+        <table class="assignments-table">
+          <thead>
+            <tr>
+              <th>Assignment</th>
+              <th>Category</th>
+              <th>Date Due</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Civil War Test</td>
+              <td>Tests</td>
+              <td>12/11/2024</td>
+              <td>88/100 (88%)</td>
+            </tr>
+            <tr>
+              <td>Reconstruction DBQ</td>
+              <td>Essays</td>
+              <td>12/06/2024</td>
+              <td>92/100 (92%)</td>
+            </tr>
+            <tr>
+              <td>Chapter 12 Notes</td>
+              <td>Homework</td>
+              <td>12/02/2024</td>
+              <td>25/25 (100%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Course 4: Pre-Calculus -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-title">Pre-Calculus</div>
+            <div class="course-details">Teacher: Mr. Martinez | Period 5 | Room 402</div>
+          </div>
+          <div class="course-grade grade-b">89%</div>
+        </div>
+        <table class="assignments-table">
+          <thead>
+            <tr>
+              <th>Assignment</th>
+              <th>Category</th>
+              <th>Date Due</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Trig Functions Test</td>
+              <td>Tests</td>
+              <td>12/13/2024</td>
+              <td>82/100 (82%)</td>
+            </tr>
+            <tr>
+              <td>Graphing Assignment</td>
+              <td>Homework</td>
+              <td>12/07/2024</td>
+              <td>28/30 (93%)</td>
+            </tr>
+            <tr>
+              <td>Unit Circle Quiz</td>
+              <td>Quizzes</td>
+              <td>12/04/2024</td>
+              <td>48/50 (96%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Course 5: Chemistry -->
+      <div class="course-card">
+        <div class="course-header">
+          <div>
+            <div class="course-title">Chemistry</div>
+            <div class="course-details">Teacher: Dr. Williams | Period 6 | Room 220</div>
+          </div>
+          <div class="course-grade grade-b">88%</div>
+        </div>
+        <table class="assignments-table">
+          <thead>
+            <tr>
+              <th>Assignment</th>
+              <th>Category</th>
+              <th>Date Due</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Stoichiometry Lab Report</td>
+              <td>Labs</td>
+              <td>12/09/2024</td>
+              <td>85/100 (85%)</td>
+            </tr>
+            <tr>
+              <td>Balancing Equations Quiz</td>
+              <td>Quizzes</td>
+              <td>12/05/2024</td>
+              <td>44/50 (88%)</td>
+            </tr>
+            <tr>
+              <td>Chapter 8 Homework</td>
+              <td>Homework</td>
+              <td>12/01/2024</td>
+              <td>18/20 (90%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function logout() {
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>
