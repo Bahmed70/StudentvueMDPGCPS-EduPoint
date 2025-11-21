@@ -8,6 +8,31 @@
       margin: 0;
       font-family: Arial, sans-serif;
       background: #f2f2f2;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Swoosh background styles */
+    body::before,
+    body::after {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 400px;
+      background: #e0e0e0;
+      z-index: -1;
+      transform: rotate(-8deg);
+      border-radius: 50%;
+    }
+
+    body::before {
+      top: -250px;
+      left: -50%;
+    }
+
+    body::after {
+      bottom: -250px;
+      right: -50%;
     }
 
     .header {
@@ -28,6 +53,8 @@
       border-radius: 6px;
       text-align: center;
       box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 1;
     }
 
     h2 {
@@ -72,6 +99,25 @@
       font-size: 14px;
       color: gray;
       margin-top: 20px;
+      z-index: 1;
+      position: relative;
+    }
+
+    .links {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .links a {
+      display: block;
+      margin: 6px 0;
+      color: #0066cc;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
@@ -88,6 +134,13 @@
     <input type="password" id="password" placeholder="Password">
     <button onclick="login()">Login</button>
     <div id="error" class="error">Invalid username or password.</div>
+
+    <div class="links">
+      <a href="#">Forgot Password</a>
+      <a href="#">iPhone App</a>
+      <a href="#">Android App</a>
+      <a href="#">Mobile App URL</a>
+    </div>
   </div>
 
   <div class="footer">
@@ -100,10 +153,12 @@
       const p = document.getElementById("password").value;
       const error = document.getElementById("error");
 
-      if (u === "bah-aidara" && p === "asdf12345") {
+      if (
+        (u === "bah-aidara" && p === "asdf12345") ||
+        (u === "test123" && p === "test123")
+      ) {
         error.style.display = "none";
         window.location.href = "home.html";
-        // You can redirect here: window.location.href = "grades.html";
       } else {
         error.style.display = "block";
       }
@@ -112,5 +167,3 @@
 
 </body>
 </html>
-
-
